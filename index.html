@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kuncir's HD - Hotdog Gendut, Lumer & Porsi Puas</title>
+  
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts: Fredoka (Display playful) & Plus Jakarta Sans (Body clean) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind Config untuk warna & font custom -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            mustard: '#FACC15',
+            ketchup: '#DC2626',
+            denim: '#1D4ED8',
+            cream: '#FFFDF5',
+            ink: '#18181B'
+          },
+          fontFamily: {
+            display: ['"Fredoka"', 'sans-serif'],
+            body: ['"Plus Jakarta Sans"', 'sans-serif']
+          },
+          boxShadow: {
+            'retro': '4px 4px 0px 0px #18181B',
+            'retro-lg': '6px 6px 0px 0px #18181B',
+            'retro-sm': '2px 2px 0px 0px #18181B',
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Custom CSS untuk tekstur kertas halus & efek animasi -->
+  <style>
+    body {
+      background-color: #FFFDF5;
+      background-image: radial-gradient(#e5e0c8 1px, transparent 1px);
+      background-size: 20px 20px;
+      color: #18181B;
+    }
+
+    .retro-btn {
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .retro-btn:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0px 0px #18181B;
+    }
+    .retro-btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0px 0px #18181B;
+    }
+
+    /* Animasi badge mengambang ringan */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(-3deg); }
+      50% { transform: translateY(-8px) rotate(-1deg); }
+    }
+    .animate-float {
+      animation: floatSlow 4s ease-in-out infinite;
+    }
+
+    /* Hide scrollbar untuk drawer */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="font-body antialiased selection:bg-mustard selection:text-ink">
+
+  <!-- ==================== NAVBAR STICKY ==================== -->
+  <header class="sticky top-0 z-40 w-full bg-cream/95 backdrop-blur-md border-b-4 border-ink">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between">
+      <!-- Logo -->
+      <a href="#beranda" class="flex items-center gap-2.5 group">
+        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-mustard border-2 border-ink shadow-retro-sm flex items-center justify-center text-xl group-hover:rotate-12 transition-transform">
+          🌭
+        </div>
+        <div class="leading-tight">
+          <span class="font-display font-bold text-xl sm:text-2xl text-ketchup tracking-tight block">Kuncir's HD</span>
+          <span class="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-denim block -mt-1">Hotdog Street Food</span>
+        </div>
+      </a>
+
+      <!-- Navigasi Desktop -->
+      <nav class="hidden md:flex items-center gap-7 font-bold text-sm">
+        <a href="#beranda" class="hover:text-ketchup transition-colors">Beranda</a>
+        <a href="#keunggulan" class="hover:text-ketchup transition-colors">Tentang</a>
+        <a href="#menu" class="hover:text-ketchup transition-colors">Menu</a>
+        <a href="#lokasi" class="hover:text-ketchup transition-colors">Lokasi</a>
+      </nav>
+
+      <!-- Tombol Keranjang & Mobile Menu Toggle -->
+      <div class="flex items-center gap-3">
+        <button id="openCartBtn" onclick="toggleCart(true)" class="retro-btn relative flex items-center gap-2 bg-mustard border-2 border-ink shadow-retro-sm px-3.5 py-2 rounded-xl font-bold text-sm cursor-pointer">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+          </svg>
+          <span class="hidden sm:inline">Keranjang</span>
+          <span id="cartBadge" class="inline-flex items-center justify-center min-w-[22px] h-[22px] px-1 text-xs font-extrabold bg-ketchup text-white border-2 border-ink rounded-full">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== HERO SECTION ==================== -->
+  <section id="beranda" class="relative overflow-hidden py-12 sm:py-20">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+      
+      <!-- Kolom Teks Hero -->
+      <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+        <!-- Badge Expo -->
+        <div class="inline-flex items-center gap-2 bg-denim text-white border-2 border-ink shadow-retro-sm px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold tracking-wide">
+          <span class="inline-block w-2.5 h-2.5 rounded-full bg-mustard animate-pulse"></span>
+          <span>Sampai Jumpa di Expo! • Jl. Kaliurang</span>
+        </div>
+
+        <!-- Headline -->
+        <h1 class="font-display font-bold text-4xl sm:text-5xl lg:text-6xl leading-[1.1] tracking-tight text-ink">
+          Hotdog <span class="text-ketchup underline decoration-mustard decoration-8 underline-offset-4">Gendut</span>, <br class="hidden sm:block" />
+          Lumer &amp; Porsi Puas!
+        </h1>
+
+        <!-- Subheadline -->
+        <p class="text-base sm:text-lg text-ink/80 max-w-xl mx-auto lg:mx-0 font-medium leading-relaxed">
+          Hotdog street food praktis, ramah kantong <strong class="text-ink bg-mustard px-1.5 py-0.5 rounded border border-ink">mulai Rp8.000</strong>, dengan sistem rakit cepat dan racikan saus khas yang selalu hangat untuk menemani jajanan expo kamu.
+        </p>
+
+        <!-- Tombol CTA -->
+        <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+          <a href="https://wa.me/628978629949?text=Halo%20Kuncir's%20HD!%20Saya%20mau%20pesan%20hotdognya%20dong." target="_blank" rel="noopener noreferrer"
+             class="retro-btn w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-ketchup text-white border-2 border-ink shadow-retro px-7 py-3.5 rounded-2xl font-display font-bold text-lg tracking-wide">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+              <path d="M20.52 3.48A11.86 11.86 0 0012.06 0C5.47 0 .11 5.36.11 11.95c0 2.11.55 4.17 1.6 5.99L0 24l6.24-1.64a11.93 11.93 0 005.82 1.49h.01c6.59 0 11.95-5.36 11.95-11.95 0-3.19-1.24-6.19-3.5-8.42zM12.07 21.84h-.01a9.9 9.9 0 01-5.05-1.38l-.36-.22-3.71.97.99-3.61-.24-.37a9.89 9.89 0 01-1.52-5.28c0-5.46 4.44-9.9 9.9-9.9 2.64 0 5.13 1.03 7 2.9a9.85 9.85 0 012.9 7c0 5.46-4.44 9.89-9.9 9.89zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.08-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.08 4.5.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/>
+            </svg>
+            Pesan via WA
+          </a>
+
+          <a href="#menu" class="retro-btn w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white text-ink border-2 border-ink shadow-retro px-7 py-3.5 rounded-2xl font-display font-bold text-lg">
+            Lihat Menu
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Kolom Ilustrasi Kartu Promo Poster Retro -->
+      <div class="lg:col-span-5 flex justify-center">
+        <div class="relative w-full max-w-sm">
+          <!-- Kartu Utama -->
+          <div class="bg-mustard border-4 border-ink rounded-3xl shadow-retro-lg p-6 sm:p-7 relative z-10 rotate-1">
+            <!-- Stiker Atas -->
+            <div class="flex items-center justify-between mb-4">
+              <span class="bg-white border-2 border-ink rounded-full px-3 py-1 text-xs font-extrabold uppercase tracking-wider text-ink">
+                @kuncir_hd
+              </span>
+              <span class="bg-ketchup text-white border-2 border-ink rounded-full px-3 py-1 text-xs font-extrabold">
+                MULAI 8K!
+              </span>
+            </div>
+
+            <!-- Ilustrasi SVG Hotdog Playful -->
+            <div class="bg-cream border-2 border-ink rounded-2xl p-6 flex items-center justify-center shadow-retro-sm mb-5">
+              <svg viewBox="0 0 220 140" class="w-48 h-32 drop-shadow-sm" xmlns="http://www.w3.org/2000/svg">
+                <!-- Bun Belakang -->
+                <rect x="20" y="55" width="180" height="58" rx="29" fill="#D97706" stroke="#18181B" stroke-width="5"/>
+                <!-- Selada Hijau -->
+                <path d="M28 66 Q42 42 58 60 Q76 38 95 58 Q115 36 135 58 Q155 40 172 60 Q188 46 196 68" fill="#22C55E" stroke="#18181B" stroke-width="4" stroke-linejoin="round"/>
+                <!-- Sosis Merah Gendut -->
+                <rect x="14" y="58" width="192" height="36" rx="18" fill="#DC2626" stroke="#18181B" stroke-width="5"/>
+                <!-- Kilap Sosis -->
+                <line x1="36" y1="68" x2="80" y2="68" stroke="#FCA5A5" stroke-width="4" stroke-linecap="round"/>
+                <!-- Saus Mayo & Mustard Zigzag -->
+                <path d="M32 76 Q46 64 60 76 T88 76 T116 76 T144 76 T172 76 T190 74" fill="none" stroke="#FFFDF5" stroke-width="5" stroke-linecap="round"/>
+                <path d="M38 82 Q52 92 66 80 T94 80 T122 80 T150 80 T178 82" fill="none" stroke="#FACC15" stroke-width="4" stroke-linecap="round"/>
+                <!-- Bun Depan -->
+                <path d="M24 90 Q110 120 196 90 Q192 122 110 122 Q28 122 24 90 Z" fill="#F59E0B" stroke="#18181B" stroke-width="5"/>
+                <!-- Wijen -->
+                <ellipse cx="70" cy="108" rx="3.5" ry="2" fill="#FFFDF5" transform="rotate(-15 70 108)"/>
+                <ellipse cx="105" cy="112" rx="3.5" ry="2" fill="#FFFDF5" transform="rotate(10 105 112)"/>
+                <ellipse cx="145" cy="107" rx="3.5" ry="2" fill="#FFFDF5" transform="rotate(-10 145 107)"/>
+              </svg>
+            </div>
+
+            <!-- Info Jam & Lokasi Badge -->
+            <div class="bg-denim text-white border-2 border-ink rounded-2xl p-3.5 text-center shadow-retro-sm">
+              <p class="font-display font-bold text-base sm:text-lg leading-tight">
+                Buka 09.00 - 19.00 WIB
+              </p>
+              <p class="text-xs sm:text-sm font-medium text-mustard mt-0.5">
+                📍 Jalan Kaliurang, Yogyakarta
+              </p>
+            </div>
+          </div>
+
+          <!-- Stiker Mengambang Pojok -->
+          <div class="animate-float hidden sm:flex absolute -bottom-5 -left-6 z-20 bg-white border-2 border-ink shadow-retro px-4 py-2 rounded-2xl items-center gap-2">
+            <span class="text-xl">🔥</span>
+            <span class="font-display font-bold text-sm text-ink">Rakit Cepat &amp; Hangat</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== KEUNGGULAN SINGKAT (3 KOLOM) ==================== -->
+  <section id="keunggulan" class="py-12 border-y-4 border-ink bg-denim text-white">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        
+        <!-- Card 1 -->
+        <div class="bg-cream text-ink border-2 border-ink rounded-2xl shadow-retro p-6 flex items-start gap-4">
+          <div class="w-12 h-12 shrink-0 rounded-xl bg-mustard border-2 border-ink flex items-center justify-center text-2xl shadow-retro-sm">
+            💸
+          </div>
+          <div>
+            <h3 class="font-display font-bold text-xl mb-1">Murah Meriah</h3>
+            <p class="text-sm text-ink/80 font-medium leading-relaxed">
+              Porsi puas mulai dari <strong>Rp8.000</strong> saja. Pas banget buat kantong mahasiswa maupun jajan santai di expo.
+            </p>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="bg-cream text-ink border-2 border-ink rounded-2xl shadow-retro p-6 flex items-start gap-4">
+          <div class="w-12 h-12 shrink-0 rounded-xl bg-ketchup text-white border-2 border-ink flex items-center justify-center text-2xl shadow-retro-sm">
+            ⚡
+          </div>
+          <div>
+            <h3 class="font-display font-bold text-xl mb-1">Rakit Cepat &amp; Hangat</h3>
+            <p class="text-sm text-ink/80 font-medium leading-relaxed">
+              Alur penyajian ekspres tanpa bikin antre lama. Disajikan selalu hangat, roti lembut, dan siap langsung santap.
+            </p>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="bg-cream text-ink border-2 border-ink rounded-2xl shadow-retro p-6 flex items-start gap-4">
+          <div class="w-12 h-12 shrink-0 rounded-xl bg-mustard border-2 border-ink flex items-center justify-center text-2xl shadow-retro-sm">
+            🌶️
+          </div>
+          <div>
+            <h3 class="font-display font-bold text-xl mb-1">Saus Racikan Khas</h3>
+            <p class="text-sm text-ink/80 font-medium leading-relaxed">
+              Perpaduan saus tomat, sambal pedas, dan mayones creamy yang lumer melimpah di setiap gigitan sosis gendut.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== MENU SECTION ==================== -->
+  <section id="menu" class="py-16 sm:py-20">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      
+      <!-- Header Menu -->
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <span class="inline-block bg-mustard border-2 border-ink shadow-retro-sm px-4 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider mb-3">
+          Pilihan Favorit Expo
+        </span>
+        <h2 class="font-display font-bold text-3xl sm:text-5xl text-ink mb-3">
+          Menu <span class="text-ketchup">Kuncir's HD</span>
+        </h2>
+        <p class="text-ink/75 font-medium text-sm sm:text-base">
+          Pilih varian panggang yang smoky, rebus yang juicy, atau segarkan tenggorokan dengan Soda Gembira!
+        </p>
+      </div>
+
+      <!-- Filter Kategori Interaktif -->
+      <div class="flex flex-wrap items-center justify-center gap-3 mb-10">
+        <button onclick="filterMenu('all')" data-filter="all" class="filter-btn active retro-btn bg-ink text-white border-2 border-ink shadow-retro-sm px-5 py-2.5 rounded-xl font-bold text-sm cursor-pointer">
+          Semua Menu
+        </button>
+        <button onclick="filterMenu('hotdog')" data-filter="hotdog" class="filter-btn retro-btn bg-white text-ink border-2 border-ink shadow-retro-sm px-5 py-2.5 rounded-xl font-bold text-sm cursor-pointer">
+          🌭 Hotdog
+        </button>
+        <button onclick="filterMenu('minuman')" data-filter="minuman" class="filter-btn retro-btn bg-white text-ink border-2 border-ink shadow-retro-sm px-5 py-2.5 rounded-xl font-bold text-sm cursor-pointer">
+          🥤 Minuman
+        </button>
+      </div>
+
+      <!-- Grid Kartu Menu (dirender dinamis oleh JS) -->
+      <div id="menuGrid" class="grid grid-cols-1 md:grid-cols-3 gap-7">
+        <!-- Diisi oleh JavaScript -->
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== SECTION LOKASI & EXPO ==================== -->
+  <section id="lokasi" class="py-16 bg-mustard border-t-4 border-ink">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="bg-cream border-4 border-ink rounded-3xl shadow-retro-lg p-6 sm:p-10 grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+        
+        <div class="space-y-4">
+          <span class="inline-flex items-center gap-2 bg-ketchup text-white border-2 border-ink px-3.5 py-1 rounded-full text-xs font-extrabold uppercase">
+            📍 Info Lokasi &amp; Booth
+          </span>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl text-ink leading-tight">
+            Mampir ke Booth Kami di Jalan Kaliurang!
+          </h2>
+          <p class="text-ink/80 font-medium leading-relaxed">
+            Jangan sampai kehabisan stok harian! Mampir langsung ke booth <strong>Kuncir's HD</strong> saat expo atau pesan duluan lewat WhatsApp biar langsung siap ambil.
+          </p>
+
+          <div class="space-y-3 pt-2">
+            <div class="flex items-center gap-3 font-bold text-sm sm:text-base">
+              <span class="w-9 h-9 rounded-xl bg-mustard border-2 border-ink flex items-center justify-center shrink-0">⏰</span>
+              <span>Buka Setiap Hari: 09.00 - 19.00 WIB</span>
+            </div>
+            <div class="flex items-center gap-3 font-bold text-sm sm:text-base">
+              <span class="w-9 h-9 rounded-xl bg-denim text-white border-2 border-ink flex items-center justify-center shrink-0">📍</span>
+              <span>Jalan Kaliurang, Yogyakarta</span>
+            </div>
+            <div class="flex items-center gap-3 font-bold text-sm sm:text-base">
+              <span class="w-9 h-9 rounded-xl bg-ketchup text-white border-2 border-ink flex items-center justify-center shrink-0">📞</span>
+              <a href="https://wa.me/628978629949" target="_blank" rel="noopener noreferrer" class="underline hover:text-ketchup">0897-8629-949 (WhatsApp)</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Ajakan Follow IG -->
+        <div class="bg-denim text-white border-2 border-ink rounded-2xl p-6 sm:p-8 text-center shadow-retro space-y-4">
+          <div class="w-16 h-16 mx-auto rounded-2xl bg-mustard border-2 border-ink flex items-center justify-center text-3xl shadow-retro-sm">
+            📸
+          </div>
+          <h3 class="font-display font-bold text-2xl">Ikuti Info Promo &amp; Expo</h3>
+          <p class="text-sm text-white/90 font-medium">
+            Cek update lokasi booth expo terbaru, promo bundling hemat, dan keseruan racik hotdog setiap hari di Instagram kami!
+          </p>
+          <a href="https://instagram.com/kuncir_hd" target="_blank" rel="noopener noreferrer"
+             class="retro-btn inline-flex items-center justify-center gap-2 bg-mustard text-ink border-2 border-ink shadow-retro px-6 py-3 rounded-xl font-display font-bold text-base w-full sm:w-auto">
+            Follow @kuncir_hd
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-ink text-cream py-8 border-t-4 border-ink">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+      <div>
+        <p class="font-display font-bold text-lg text-mustard">Kuncir's HD - Hotdog</p>
+        <p class="text-xs text-cream/70 mt-0.5">Copyright &copy; 2026 Kuncir's HD. All rights reserved.</p>
+      </div>
+      <div class="flex flex-wrap items-center justify-center gap-5 text-sm font-semibold">
+        <a href="https://wa.me/628978629949" target="_blank" rel="noopener noreferrer" class="hover:text-mustard transition-colors">
+          WA: 08978629949
+        </a>
+        <a href="https://instagram.com/kuncir_hd" target="_blank" rel="noopener noreferrer" class="hover:text-mustard transition-colors">
+          Instagram: @kuncir_hd
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== DRAWER KERANJANG BELANJA ==================== -->
+  <div id="cartOverlay" onclick="toggleCart(false)" class="fixed inset-0 bg-ink/60 backdrop-blur-xs z-50 hidden transition-opacity"></div>
+
+  <aside id="cartDrawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-cream border-l-4 border-ink z-50 transform translate-x-full transition-transform duration-300 flex flex-col">
+    <!-- Header Drawer -->
+    <div class="p-5 border-b-4 border-ink bg-mustard flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <span class="text-2xl">🛍️</span>
+        <h2 class="font-display font-bold text-xl text-ink">Keranjang Pesanan</h2>
+      </div>
+      <button onclick="toggleCart(false)" class="w-9 h-9 rounded-xl bg-white border-2 border-ink shadow-retro-sm flex items-center justify-center font-bold hover:bg-ketchup hover:text-white transition-colors cursor-pointer">
+        ✕
+      </button>
+    </div>
+
+    <!-- List Item Keranjang -->
+    <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-5 space-y-4 no-scrollbar">
+      <!-- Diisi oleh JavaScript -->
+    </div>
+
+    <!-- Form Pemesan & Checkout -->
+    <div class="p-5 border-t-4 border-ink bg-white space-y-3">
+      <div class="grid grid-cols-1 gap-2.5">
+        <div>
+          <label for="customerName" class="block text-xs font-extrabold uppercase tracking-wider text-ink/70 mb-1">Nama Pemesan</label>
+          <input type="text" id="customerName" placeholder="Contoh: Budi" class="w-full px-3.5 py-2 rounded-xl border-2 border-ink text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-mustard bg-cream" />
+        </div>
+        <div>
+          <label for="orderNotes" class="block text-xs font-extrabold uppercase tracking-wider text-ink/70 mb-1">Catatan (Opsional)</label>
+          <input type="text" id="orderNotes" placeholder="Misal: ekstra pedas / tanpa mayo" class="w-full px-3.5 py-2 rounded-xl border-2 border-ink text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-mustard bg-cream" />
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between pt-2 border-t-2 border-dashed border-ink/20">
+        <span class="font-bold text-ink/80">Total Pembayaran</span>
+        <span id="cartTotal" class="font-display font-bold text-2xl text-ketchup">Rp0</span>
+      </div>
+
+      <button onclick="checkoutWhatsApp()" class="retro-btn w-full py-3.5 rounded-2xl bg-ketchup text-white border-2 border-ink shadow-retro font-display font-bold text-base flex items-center justify-center gap-2 cursor-pointer">
+        <span>Checkout via WhatsApp</span>
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+        </svg>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Toast Notifikasi Ringan -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-ink text-mustard border-2 border-mustard shadow-retro px-5 py-2.5 rounded-2xl font-bold text-sm opacity-0 pointer-events-none transition-all duration-300 translate-y-4">
+    Item ditambahkan ke keranjang!
+  </div>
+
+  <!-- ==================== JAVASCRIPT VANILLA ==================== -->
+  <script>
+    // Data Menu Kuncir's HD
+    const MENU_ITEMS = [
+      {
+        id: 'hd-panggang',
+        name: "Kuncir's HD Panggang",
+        category: 'hotdog',
+        price: 8000,
+        unit: '1 porsi reguler',
+        badge: 'Best Seller 🔥',
+        badgeColor: 'bg-ketchup text-white',
+        emoji: '🌭',
+        cardAccent: 'bg-mustard',
+        description: 'Hotdog roti bun lembut dengan sosis panggang wangi smoky dan gurih, selada segar, saus tomat, sambal, dan mayones.'
+      },
+      {
+        id: 'hd-rebus',
+        name: "Kuncir's HD Rebus",
+        category: 'hotdog',
+        price: 8000,
+        unit: '1 porsi reguler',
+        badge: 'Juicy & Ringan',
+        badgeColor: 'bg-denim text-white',
+        emoji: '♨️',
+        cardAccent: 'bg-cream',
+        description: 'Hotdog roti bun lembut dengan sosis rebus empuk dan juicy (lebih ringan tanpa minyak), selada segar, saus tomat, sambal, dan mayones.'
+      },
+      {
+        id: 'soda-gembira',
+        name: 'Soda Gembira',
+        category: 'minuman',
+        price: 6000,
+        unit: '1 cup',
+        badge: 'Segar Banget 🧊',
+        badgeColor: 'bg-white text-ink',
+        emoji: '🥤',
+        cardAccent: 'bg-rose-100',
+        description: 'Minuman soda segar dengan paduan sirup manis khas dan susu kental manis yang creamy, pas untuk melepas dahaga.'
+      }
+    ];
+
+    // State keranjang belanja: { [itemId]: quantity }
+    let cart = {};
+    let activeFilter = 'all';
+
+    // Format angka ke Rupiah (Rp8.000)
+    function formatRupiah(num) {
+      return 'Rp' + num.toLocaleString('id-ID');
+    }
+
+    // Render grid menu sesuai filter
+    function renderMenu() {
+      const grid = document.getElementById('menuGrid');
+      const filtered = activeFilter === 'all'
+        ? MENU_ITEMS
+        : MENU_ITEMS.filter(item => item.category === activeFilter);
+
+      grid.innerHTML = filtered.map(item => `
+        <article class="bg-white border-2 border-ink rounded-3xl shadow-retro overflow-hidden flex flex-col justify-between transition-transform hover:-translate-y-1">
+          <div>
+            <!-- Visual Header Kartu -->
+            <div class="${item.cardAccent} border-b-2 border-ink p-6 flex items-center justify-between relative">
+              <span class="text-5xl drop-shadow-sm select-none">${item.emoji}</span>
+              <span class="${item.badgeColor} border-2 border-ink rounded-full px-3 py-1 text-xs font-extrabold shadow-retro-sm">
+                ${item.badge}
+              </span>
+            </div>
+
+            <!-- Konten Kartu -->
+            <div class="p-6">
+              <div class="flex items-start justify-between gap-2 mb-2">
+                <h3 class="font-display font-bold text-xl text-ink leading-tight">${item.name}</h3>
+              </div>
+              <p class="text-xs font-bold uppercase tracking-wider text-denim mb-3">${item.unit}</p>
+              <p class="text-sm text-ink/80 font-medium leading-relaxed">${item.description}</p>
+            </div>
+          </div>
+
+          <!-- Footer Harga & Tombol Tambah -->
+          <div class="px-6 pb-6 pt-2 flex items-center justify-between gap-3">
+            <div>
+              <span class="block text-[11px] font-bold text-ink/60 uppercase">Harga</span>
+              <span class="font-display font-bold text-2xl text-ketchup">${formatRupiah(item.price)}</span>
+            </div>
+            <button onclick="addToCart('${item.id}')" class="retro-btn bg-mustard text-ink border-2 border-ink shadow-retro-sm px-4 py-2.5 rounded-xl font-bold text-sm cursor-pointer">
+              + Tambah
+            </button>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    // Filter kategori menu
+    function filterMenu(category) {
+      activeFilter = category;
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        if (btn.dataset.filter === category) {
+          btn.classList.remove('bg-white', 'text-ink');
+          btn.classList.add('bg-ink', 'text-white');
+        } else {
+          btn.classList.remove('bg-ink', 'text-white');
+          btn.classList.add('bg-white', 'text-ink');
+        }
+      });
+      renderMenu();
+    }
+
+    // Tambah item ke keranjang
+    function addToCart(itemId) {
+      cart[itemId] = (cart[itemId] || 0) + 1;
+      updateCartUI();
+      showToast('Ditambahkan ke keranjang!');
+    }
+
+    // Ubah kuantitas item di keranjang (+1 / -1)
+    function updateQty(itemId, delta) {
+      if (!cart[itemId]) return;
+      cart[itemId] += delta;
+      if (cart[itemId] <= 0) {
+        delete cart[itemId];
+      }
+      updateCartUI();
+    }
+
+    // Update badge & isi drawer keranjang
+    function updateCartUI() {
+      const container = document.getElementById('cartItemsContainer');
+      const badge = document.getElementById('cartBadge');
+      const totalEl = document.getElementById('cartTotal');
+
+      const entries = Object.entries(cart);
+      const totalCount = entries.reduce((sum, [, qty]) => sum + qty, 0);
+      let totalPrice = 0;
+
+      badge.textContent = totalCount;
+
+      if (entries.length === 0) {
+        container.innerHTML = `
+          <div class="h-full flex flex-col items-center justify-center text-center py-12 px-4">
+            <span class="text-5xl mb-3 opacity-80">🌭</span>
+            <p class="font-display font-bold text-lg text-ink">Keranjang masih kosong</p>
+            <p class="text-sm text-ink/60 font-medium mt-1">Yuk pilih hotdog atau soda gembira favoritmu dulu!</p>
+          </div>
+        `;
+        totalEl.textContent = formatRupiah(0);
+        return;
+      }
+
+      container.innerHTML = entries.map(([id, qty]) => {
+        const item = MENU_ITEMS.find(m => m.id === id);
+        if (!item) return '';
+        const subtotal = item.price * qty;
+        totalPrice += subtotal;
+
+        return `
+          <div class="bg-white border-2 border-ink rounded-2xl p-3.5 shadow-retro-sm flex items-center justify-between gap-3">
+            <div class="min-w-0">
+              <p class="font-display font-bold text-base text-ink truncate">${item.name}</p>
+              <p class="text-xs font-bold text-ketchup">${formatRupiah(item.price)} <span class="text-ink/50 font-semibold">× ${qty} = ${formatRupiah(subtotal)}</span></p>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <button onclick="updateQty('${id}', -1)" class="w-8 h-8 rounded-lg bg-cream border-2 border-ink font-extrabold hover:bg-mustard transition-colors cursor-pointer">-</button>
+              <span class="w-5 text-center font-bold text-sm">${qty}</span>
+              <button onclick="updateQty('${id}', 1)" class="w-8 h-8 rounded-lg bg-mustard border-2 border-ink font-extrabold hover:bg-ketchup hover:text-white transition-colors cursor-pointer">+</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      totalEl.textContent = formatRupiah(totalPrice);
+    }
+
+    // Buka/Tutup Drawer Keranjang
+    function toggleCart(open) {
+      const overlay = document.getElementById('cartOverlay');
+      const drawer = document.getElementById('cartDrawer');
+      if (open) {
+        overlay.classList.remove('hidden');
+        requestAnimationFrame(() => drawer.classList.remove('translate-x-full'));
+      } else {
+        drawer.classList.add('translate-x-full');
+        setTimeout(() => overlay.classList.add('hidden'), 280);
+      }
+    }
+
+    // Toast notifikasi tanpa alert()
+    let toastTimer;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.classList.remove('opacity-0', 'translate-y-4');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-4');
+      }, 2000);
+    }
+
+    // Checkout ke WhatsApp dengan format rapi
+    function checkoutWhatsApp() {
+      const entries = Object.entries(cart);
+      if (entries.length === 0) {
+        showToast('Pilih minimal 1 menu dulu ya!');
+        return;
+      }
+
+      const name = document.getElementById('customerName').value.trim() || 'Pelanggan Expo';
+      const notes = document.getElementById('orderNotes').value.trim();
+
+      let lines = [];
+      let total = 0;
+
+      entries.forEach(([id, qty]) => {
+        const item = MENU_ITEMS.find(m => m.id === id);
+        if (!item) return;
+        const subtotal = item.price * qty;
+        total += subtotal;
+        lines.push(`- ${item.name} (${qty}x) = ${formatRupiah(subtotal)}`);
+      });
+
+      let message = `Halo *Kuncir's HD*! Saya mau pesan:\n\n`;
+      message += `*Nama:* ${name}\n`;
+      message += `*Pesanan:*\n${lines.join('\n')}\n\n`;
+      message += `*Total:* ${formatRupiah(total)}\n`;
+      if (notes) {
+        message += `*Catatan:* ${notes}\n`;
+      }
+      message += `\nTerima kasih! 🌭`;
+
+      const waUrl = `https://wa.me/628978629949?text=${encodeURIComponent(message)}`;
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
+    }
+
+    // Inisialisasi saat halaman dimuat
+    document.addEventListener('DOMContentLoaded', () => {
+      renderMenu();
+      updateCartUI();
+    });
+  </script>
+</body>
+</html>
